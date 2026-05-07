@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"E:\\\\projects\\\\affiliate-pipeline\\\\.claude\\\\skills\")",
+      "Bash(mkdir -p \"E:\\\\projects\\\\affiliate-pipeline\\\\docs\")"
+    ]
+  }
+}

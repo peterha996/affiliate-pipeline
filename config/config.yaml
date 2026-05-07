@@ -1,0 +1,49 @@
+# Affiliate Pipeline Configuration
+
+app:
+  name: "affiliate-pipeline"
+  data_dir: "data"
+  output_dir: "output"
+
+database:
+  path: "data/pipeline.db"
+
+crawler:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  request_timeout: 30
+  rate_limit_seconds: 5
+  use_selenium_fallback: true
+
+ai:
+  writer:
+    provider: "claude"
+    model: "claude-haiku-4-5-20251001"
+    max_tokens: 2000
+    temperature: 0.8
+  crawler:
+    provider: "openai"
+    model: "gpt-4o-mini"
+    max_tokens: 1024
+    temperature: 0.3
+  image:
+    provider: "replicate"
+    model: "stability-ai/sdxl"
+    width: 1024
+    height: 1024
+
+content:
+  tone: "personal"
+  style: "friendly_casual"
+  language: "vi"
+  max_length: 800
+  auto_insert_affiliate_link: true
+
+publishing:
+  platforms:
+    - facebook
+    # - threads  # enable when API is ready
+  threads_fallback_telegram: true
+
+scheduler:
+  check_interval_minutes: 5
+  auto_publish_missed: true
