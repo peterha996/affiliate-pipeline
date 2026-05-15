@@ -32,6 +32,14 @@ class AIConfig:
 
 
 @dataclass
+class CrawlerConfig:
+    user_agent: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    request_timeout: int = 30
+    rate_limit_seconds: float = 5.0
+    use_selenium_fallback: bool = True
+
+
+@dataclass
 class ContentConfig:
     tone: str = "personal"
     style: str = "friendly_casual"
@@ -58,7 +66,10 @@ class Config:
     database: DatabaseConfig = field(default_factory=DatabaseConfig)
     ai_writer: AIConfig = field(default_factory=AIConfig)
     ai_crawler: AIConfig = field(default_factory=AIConfig)
+    ai_deepseek: AIConfig = field(default_factory=AIConfig)
+    ai_gemini: dict = field(default_factory=dict)
     ai_image: dict = field(default_factory=dict)
+    crawler: CrawlerConfig = field(default_factory=CrawlerConfig)
     content: ContentConfig = field(default_factory=ContentConfig)
     publishing: PublishingConfig = field(default_factory=PublishingConfig)
     scheduler: SchedulerConfig = field(default_factory=SchedulerConfig)
@@ -85,8 +96,11 @@ class Config:
         return cls(
             app=AppConfig(**data.get("app", {})),
             database=DatabaseConfig(**data.get("database", {})),
+            crawler=CrawlerConfig(**data.get("crawler", {})),
             ai_writer=AIConfig(**data.get("ai", {}).get("writer", {})),
             ai_crawler=AIConfig(**data.get("ai", {}).get("crawler", {})),
+            ai_deepseek=AIConfig(**data.get("ai", {}).get("deepseek", {})),
+            ai_gemini=data.get("ai", {}).get("gemini", {}),
             ai_image=data.get("ai", {}).get("image", {}),
             content=ContentConfig(**data.get("content", {})),
             publishing=PublishingConfig(**data.get("publishing", {})),

@@ -21,15 +21,28 @@ ai:
     max_tokens: 2000
     temperature: 0.8
   crawler:
-    provider: "openai"
-    model: "gpt-4o-mini"
+    provider: "deepseek"
+    model: "deepseek-chat"
     max_tokens: 1024
     temperature: 0.3
+  deepseek:
+    provider: "deepseek"
+    model: "deepseek-chat"
+    max_tokens: 2000
+    temperature: 0.8
   image:
-    provider: "replicate"
-    model: "stability-ai/sdxl"
+    provider: "gemini"
+    model: "gemini-2.0-flash-exp"
     width: 1024
     height: 1024
+    text_model: "gemini-2.0-flash"
+    image_model: "gemini-2.0-flash-exp"
+  gemini:
+    provider: "gemini"
+    text_model: "gemini-2.0-flash"
+    image_model: "gemini-2.0-flash-exp"
+    max_tokens: 2000
+    temperature: 0.8
 
 content:
   tone: "personal"

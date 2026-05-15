@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(mkdir -p \"E:\\\\projects\\\\affiliate-pipeline\\\\.claude\\\\skills\")",
-      "Bash(mkdir -p \"E:\\\\projects\\\\affiliate-pipeline\\\\docs\")"
+      "Bash(mkdir -p \"E:\\\\projects\\\\affiliate-pipeline\\\\docs\")",
+      "PowerShell(Get-ChildItem *)",
+      "Bash(.venv\\\\Scripts\\\\python.exe *)",
+      "PowerShell(& \".venv\\\\Scripts\\\\python.exe\" -c \"from src.crawler.fetcher import fetch_page, resolve_affiliate_url; from src.crawler.parser import parse_product_html, ParsedProduct; from src.crawler.fallback import fetch_page_selenium; from src.crawler.service import crawl_product; print\\('All imports OK'\\)\")",
+      "Bash(where python *)",
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/Scripts/pip install *)",
+      "Bash(.venv/Scripts/python *)"
     ]
   }
 }
